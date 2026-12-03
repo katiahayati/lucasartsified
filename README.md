@@ -1,13 +1,30 @@
-# lucasartsified
+# Play Sierra games without getting stuck
 
-Sierra adventures let you walk past the thing you will need three hours later, and say nothing.
-These patches make the game stop you, with a message, at the last moment you can still go back
-for it.
+Sierra games can be brutal. They can require an item long after you've become unable to obtain it,
+which gets you stuck and makes you hunt for a suitable save game to restore from. You know, things
+like the Golden Bridle being sneakily hidden in King's Quest 4 in a place you can't revisit once you
+leave it; the Minotaur Lair in King's Quest 6 sealing behind you regardless of whether you have what you
+need to escape; or King's Quest 5 letting you get kidnapped by bandits unless you manage to save a mouse in time.
 
-They are built by [lucasartsifier](https://github.com/katiahayati/lucasartsifier), which finds
-those dead ends by analyzing the game's own scripts.
+The patches below work on top of your existing game files and prevent you from getting stuck. If leaving an 
+area or using an object prematurely would strand you, the patched game displays an error message and blocks
+you from taking the action. Check it out:
+
+[![Demo: King's Quest IV, patched](https://img.youtube.com/vi/FvspDYQZj34/hqdefault.jpg)](https://youtu.be/FvspDYQZj34)
+
+## YOU CAN STILL DIE
+
+The patches don't prevent every death. If you can still avoid a death on the screen where it occurs, it's 
+allowed to happen. So, you know, still Save Early, Save Often!
+
+## Lite vs Full mode
+
+Full guards will prevent you from doing anything that blocks you. Lite guards will warn once, then let you go ahead.
+You can toggle back and forth between these modes, or turn off guards entirely. Find the toggles in the in-game menus.
 
 ## The patches
+
+These patches were built off of [GOG](https://gog.com)'s version of the games.
 
 | Game | Zip | For this edition | Files |
 |---|---|---|---|
@@ -18,7 +35,7 @@ those dead ends by analyzing the game's own scripts.
 | Laura Bow 2: The Dagger of Amon Ra | `laura-bow-2.zip` | DOS CD, English (GOG) | 12 |
 | Gabriel Knight: Sins of the Fathers | `gabriel-knight-1.zip` | DOS CD, English (GOG) | 12 |
 
-A patch fits one edition. On any other release of the same game it may break the game.
+A patch is for the specific edition it was built from. On any other release of the same game it may break the game (or it may work, caveat player).
 
 ## Installing
 
@@ -26,48 +43,12 @@ A patch fits one edition. On any other release of the same game it may break the
 2. Extract the zip into the game folder and let it replace files when asked.
 3. Start a new game.
 
-Saved games from before the patch will not load: ScummVM refuses a save made with a different
-main script. The same is true the other way round if you remove the patch.
+Saved games from before the patch may not load. The same is true the other way around if you remove the patch.
 
-### Replaces
+## But how?!
 
-Most files in a zip are new. These few overwrite files the game already has:
-
-| Game | Files of the game's own that are overwritten |
-|---|---|
-| King's Quest V | `0.SCR`, `203.SCR` |
-| King's Quest VI | `420.SCR`, `420.HEP` |
-| Gabriel Knight | in `PATCHES`: `14`, `490`, `720` and `800`, each `.SCR` and `.HEP` |
-| The other three | none |
-
-On a Mac, merge the zip's `PATCHES` folder into the game's rather than replacing it.
-
-## Removing
-
-Delete the files the zip added and put back the ones it overwrote. Your store's verify or
-repair should restore the overwritten ones; the added ones you delete by hand.
-
-## Guard modes
-
-Each patched game has a picker in its own settings:
-
-- **Full** prevents every dangerous action.
-- **Lite** prevents it once, then allows it with a warning.
-- **Off** turns the guards off.
-
-Where to find it: a menu-bar entry in Larry 2 and King's Quest IV; a control-panel button in
-King's Quest V, King's Quest VI and Laura Bow 2; a "GUARDS" slot in Gabriel Knight's control
-panel.
-
-## Status
-
-All six were play-tested with their patch. Two caveats:
-
-- **King's Quest V** was played with a fan subtitle patch installed. The zip here is the same
-  guards built for the game without it, and that combination has not been played. Do not use
-  this zip on a copy that has the KQ5 CD Text Patch installed.
-- **King's Quest VI** was played on a copy that lacked three of Sierra's own late fixes
-  (rooms 425, 460 and 470). A store copy has them.
+These patches are built automatically by the [Lucasartsifier](https://github.com/katiahayati/lucasartsifier), which uses static analysis to 
+find the dead end by analyzing the game's scripts and building a game graph.
 
 ## What these are
 
