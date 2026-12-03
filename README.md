@@ -39,7 +39,7 @@ A patch is for the specific edition it was built from. On any other release of t
 
 ## Installing
 
-1. Make a copy of your game folder, or at least of the files listed under "Replaces" below.
+1. Make a copy of your game folder.
 2. Extract the zip into the game folder and let it replace files when asked.
 3. Start a new game.
 
@@ -49,6 +49,11 @@ Saved games from before the patch may not load. The same is true the other way a
 
 These patches are built automatically by the [Lucasartsifier](https://github.com/katiahayati/lucasartsifier), which uses static analysis to 
 find the dead end by analyzing the game's scripts and building a game graph.
+
+## Reporting issues
+
+So far I'm the only one who has tested the patches. I welcome any and all bugs, feedback, ideas, contributions, either here or over at 
+[the parent project](https://github.com/katiahayati/lucasartsifier).
 
 ## What these are
 
